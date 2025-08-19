@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng Thí Nghiệm Hóa Học 2.0 - Tốc Độ Phản Ứng & Chất Xúc Tác</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes bubble {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
+            50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+            100% { transform: translateY(-40px) scale(0.8); opacity: 0; }
+        }
+        .bubble {
+            animation: bubble 2s infinite;
+        }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8); }
+        }
+        .catalyst-glow {
+            animation: glow 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        .sparkle {
+            animation: sparkle 1.5s infinite;
+        }
+        .temperature-bar {
+            background: linear-gradient(90deg, #3b82f6 0%, #eab308 50%, #ef4444 100%);
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 min-h-screen text-white">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header với thông tin nâng cao -->
+        <div class="text-center mb-8">
+            <h1 class="text-5xl font-bold mb-4 text-yellow-300 pulse-animation">🧪 Phòng Thí Nghiệm Hóa Học 2.0</h1>
+            <h2 class="text-3xl mb-2 text-gradient bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Tốc Độ Phản Ứng & Chất Xúc Tác</h2>
+            <p class="text-lg text-blue-200">Khám phá thế giới hóa học với công nghệ mô phỏng tiên tiến!</p>
+        </div>
+
+        <!-- Game Stats Panel -->
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
+                <div class="bg-gradient-to-r from-yellow-500 to-orange-500 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold" id="score">0</div>
+                    <div class="text-sm">⭐ Điểm</div>
+                </div>
+                <div class="bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold" id="level">1</div>
+                    <div class="text-sm">🎯 Cấp độ</div>
+                </div>
+                <div class="bg-gradient-to-r from-red-500 to-pink-500 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold" id="timer">120</div>
+                    <div class="text-sm">⏱️ Thời gian</div>
+                </div>
+                <div class="bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold" id="experiments">0</div>
+                    <div class="text-sm">🔬 Thí nghiệm</div>
+                </div>
+                <div class="bg-gradient-to-r from-purple-500 to-indigo-500 rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold" id="streak">0</div>
+                    <div class="text-sm">🔥 Chuỗi đúng</div>
+                </div>
+            </div>
+
+            <!-- Advanced Experiment Setup -->
+            <div class="bg-white bg-opacity-10 rounded-xl p-6 mb-6 backdrop-blur-sm">
+                <h3 class="text-3xl font-bold mb-6 text-center text-yellow-300">🔬 Phòng Thí Nghiệm Nâng Cao</h3>
+                
+                <!-- Environmental Controls -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-blue-600 bg-opacity-30 rounded-lg p-4">
+                        <h4 class="font-bold mb-3 text-blue-300">🌡️ Nhiệt độ</h4>
+                        <div class="temperature-bar h-4 rounded-full mb-2"></div>
+                        <input type="range" id="temperature" min="0" max="100" value="25" class="w-full">
+                        <div class="text-center mt-2"><span id="tempValue">25</span>°C</div>
+                    </div>
+                    <div class="bg-green-600 bg-opacity-30 rounded-lg p-4">
+                        <h4 class="font-bold mb-3 text-green-300">⚗️ Nồng độ</h4>
+                        <div class="bg-green-400 h-4 rounded-full mb-2">
+                            <div id="concentrationBar" class="bg-green-600 h-full rounded-full transition-all" style="width: 50%"></div>
+                        </div>
+                        <input type="range" id="concentration" min="10" max="100" value="50" class="w-full">
+                        <div class="text-center mt-2"><span id="concValue">0.5</span> M</div>
+                    </div>
+                    <div class="bg-purple-600 bg-opacity-30 rounded-lg p-4">
+                        <h4 class="font-bold mb-3 text-purple-300">🔄 Khuấy trộn</h4>
+                        <div class="bg-purple-400 h-4 rounded-full mb-2">
+                            <div id="stirringBar" class="bg-purple-600 h-full rounded-full transition-all" style="width: 30%"></div>
+                        </div>
+                        <input type="range" id="stirring" min="0" max="100" value="30" class="w-full">
+                        <div class="text-center mt-2"><span id="stirValue">300</span> rpm</div>
+                    </div>
+                </div>
+
+                <!-- Reaction Vessels với hiệu ứng nâng cao -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+                    <!-- Vessel 1: No Catalyst -->
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold mb-3 text-red-300">🧪 Không chất xúc tác</h4>
+                        <div id="vessel1" class="relative bg-gradient-to-b from-blue-400 to-blue-600 rounded-full w-40 h-40 mx-auto border-4 border-gray-300 overflow-hidden">
+                            <div id="reaction1" class="absolute bottom-0 w-full bg-gradient-to-t from-yellow-400 to-orange-400 transition-all duration-1000" style="height: 0%"></div>
+                            <div class="absolute inset-0 flex items-center justify-center text-3xl">⚗️</div>
+                            <div id="particles1" class="absolute inset-0"></div>
+                        </div>
+                        <div class="mt-3 space-y-1">
+                            <div class="text-sm">Tốc độ: <span id="speed1" class="text-red-400 font-bold">0 mol/s</span></div>
+                            <div class="text-sm">Hoàn thành: <span id="progress1" class="text-blue-400 font-bold">0%</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Vessel 2: With Catalyst -->
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold mb-3 text-green-300">✨ Có chất xúc tác</h4>
+                        <div id="vessel2" class="relative bg-gradient-to-b from-blue-400 to-blue-600 rounded-full w-40 h-40 mx-auto border-4 border-yellow-400 catalyst-glow overflow-hidden">
+                            <div id="reaction2" class="absolute bottom-0 w-full bg-gradient-to-t from-yellow-400 to-orange-400 transition-all duration-500" style="height: 0%"></div>
+                            <div class="absolute inset-0 flex items-center justify-center text-3xl">⚗️</div>
+                            <div id="particles2" class="absolute inset-0"></div>
+                            <!-- Enhanced bubbles -->
+                            <div class="absolute top-2 left-4 w-3 h-3 bg-white rounded-full bubble sparkle"></div>
+                            <div class="absolute top-4 right-6 w-2 h-2 bg-white rounded-full bubble sparkle" style="animation-delay: 0.5s;"></div>
+                            <div class="absolute top-6 left-8 w-2.5 h-2.5 bg-white rounded-full bubble sparkle" style="animation-delay: 1s;"></div>
+                        </div>
+                        <div class="mt-3 space-y-1">
+                            <div class="text-sm">Tốc độ: <span id="speed2" class="text-green-400 font-bold">0 mol/s</span></div>
+                            <div class="text-sm">Hoàn thành: <span id="progress2" class="text-blue-400 font-bold">0%</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Vessel 3: Custom Setup -->
+                    <div class="text-center">
+                        <h4 class="text-lg font-semibold mb-3 text-purple-300">🎛️ Tùy chỉnh</h4>
+                        <div id="vessel3" class="relative bg-gradient-to-b from-blue-400 to-blue-600 rounded-full w-40 h-40 mx-auto border-4 border-purple-400 overflow-hidden">
+                            <div id="reaction3" class="absolute bottom-0 w-full bg-gradient-to-t from-purple-400 to-pink-400 transition-all duration-750" style="height: 0%"></div>
+                            <div class="absolute inset-0 flex items-center justify-center text-3xl">⚗️</div>
+                            <div id="particles3" class="absolute inset-0"></div>
+                        </div>
+                        <div class="mt-3 space-y-1">
+                            <div class="text-sm">Tốc độ: <span id="speed3" class="text-purple-400 font-bold">0 mol/s</span></div>
+                            <div class="text-sm">Hoàn thành: <span id="progress3" class="text-blue-400 font-bold">0%</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Control Panel -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                    <button id="startReaction" class="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 px-6 py-3 rounded-lg text-lg font-bold transition-all transform hover:scale-105">
+                        🚀 Bắt Đầu
+                    </button>
+                    <button id="addCatalyst" class="bg-gradient-to-r from-yellow-600 to-orange-600 hover:from-yellow-700 hover:to-orange-700 px-6 py-3 rounded-lg text-lg font-bold transition-all transform hover:scale-105 disabled:opacity-50" disabled>
+                        ✨ Thêm Xúc Tác
+                    </button>
+                    <button id="resetExperiment" class="bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 px-6 py-3 rounded-lg text-lg font-bold transition-all transform hover:scale-105">
+                        🔄 Làm Lại
+                    </button>
+                    <button id="saveData" class="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 px-6 py-3 rounded-lg text-lg font-bold transition-all transform hover:scale-105">
+                        💾 Lưu Dữ Liệu
+                    </button>
+                </div>
+
+                <!-- Real-time Graph -->
+                <div class="bg-black bg-opacity-30 rounded-lg p-4 mb-6">
+                    <h4 class="text-lg font-bold mb-3 text-center text-yellow-300">📊 Biểu Đồ Thời Gian Thực</h4>
+                    <div id="reactionGraph" class="h-32 bg-gray-800 rounded relative overflow-hidden">
+                        <canvas id="graphCanvas" width="800" height="128" class="w-full h-full"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Quiz Section -->
+            <div id="quizSection" class="bg-white bg-opacity-10 rounded-xl p-6 mb-6 hidden backdrop-blur-sm slide-in">
+                <h3 class="text-3xl font-bold mb-4 text-center text-yellow-300">🧠 Thử Thách Kiến Thức</h3>
+                <div class="mb-4">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span>Câu hỏi <span id="currentQ">1</span>/<span id="totalQ">10</span></span>
+                        <span>Thời gian: <span id="questionTimer">15</span>s</span>
+                    </div>
+                    <div class="bg-gray-700 rounded-full h-2">
+                        <div id="questionProgress" class="bg-yellow-400 h-2 rounded-full transition-all" style="width: 10%"></div>
+                    </div>
+                </div>
+                <div id="questionText" class="text-xl mb-6 text-center font-semibold"></div>
+                <div id="answerButtons" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div id="explanation" class="mt-4 p-4 bg-blue-600 bg-opacity-30 rounded-lg hidden">
+                    <h5 class="font-bold text-blue-300 mb-2">💡 Giải thích:</h5>
+                    <p id="explanationText"></p>
+                </div>
+            </div>
+
+            <!-- Achievement System -->
+            <div id="achievementPanel" class="bg-white bg-opacity-10 rounded-xl p-6 mb-6 backdrop-blur-sm">
+                <h3 class="text-2xl font-bold mb-4 text-center text-yellow-300">🏆 Thành Tích</h3>
+                <div id="achievements" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+            </div>
+
+            <!-- Enhanced Knowledge Panel -->
+            <div class="bg-white bg-opacity-10 rounded-xl p-6 backdrop-blur-sm">
+                <h3 class="text-3xl font-bold mb-6 text-center text-yellow-300">📚 Kiến Thức Chuyên Sâu</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-gradient-to-br from-blue-600 to-blue-800 bg-opacity-50 rounded-lg p-6">
+                        <h4 class="font-bold text-xl mb-3 text-blue-300">🔬 Tốc Độ Phản Ứng</h4>
+                        <p class="text-sm mb-3">Tốc độ phản ứng được đo bằng sự thay đổi nồng độ chất phản ứng hoặc sản phẩm theo thời gian.</p>
+                        <div class="text-xs bg-blue-900 bg-opacity-50 p-2 rounded">
+                            <strong>Công thức:</strong> v = -d[A]/dt = d[P]/dt
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-600 to-green-800 bg-opacity-50 rounded-lg p-6">
+                        <h4 class="font-bold text-xl mb-3 text-green-300">✨ Chất Xúc Tác</h4>
+                        <p class="text-sm mb-3">Chất xúc tác tăng tốc độ phản ứng bằng cách giảm năng lượng hoạt hóa mà không bị tiêu hao.</p>
+                        <div class="text-xs bg-green-900 bg-opacity-50 p-2 rounded">
+                            <strong>Ví dụ:</strong> Enzyme, kim loại Pt, Ni, Fe
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-600 to-purple-800 bg-opacity-50 rounded-lg p-6">
+                        <h4 class="font-bold text-xl mb-3 text-purple-300">🌡️ Yếu Tố Ảnh Hưởng</h4>
+                        <p class="text-sm mb-3">Nhiệt độ, nồng độ, áp suất, diện tích tiếp xúc và chất xúc tác đều ảnh hưởng đến tốc độ phản ứng.</p>
+                        <div class="text-xs bg-purple-900 bg-opacity-50 p-2 rounded">
+                            <strong>Quy tắc:</strong> Tăng 10°C → tốc độ tăng 2-4 lần
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let gameState = {
+            score: 0,
+            level: 1,
+            timeLeft: 120,
+            experiments: 0,
+            streak: 0,
+            gameActive: false,
+            currentQuestion: 0,
+            questionTimeLeft: 15,
+            achievements: new Set()
+        };
+
+        // Environmental factors
+        let environment = {
+            temperature: 25,
+            concentration: 0.5,
+            stirring: 300
+        };
+
+        // Enhanced Questions with explanations
+        const questions = [
+            {
+                question: "Chất xúc tác có tác dụng gì đối với phản ứng hóa học?",
+                answers: ["Làm tăng tốc độ phản ứng", "Làm giảm tốc độ phản ứng", "Không ảnh hưởng", "Ngăn cản phản ứng"],
+                correct: 0,
+                explanation: "Chất xúc tác làm tăng tốc độ phản ứng bằng cách giảm năng lượng hoạt hóa cần thiết cho phản ứng xảy ra."
+            },
+            {
+                question: "Khi tăng nhiệt độ lên 10°C, tốc độ phản ứng thường:",
+                answers: ["Tăng 2-4 lần", "Giảm đi một nửa", "Không đổi", "Tăng 10 lần"],
+                correct: 0,
+                explanation: "Theo quy tắc Van't Hoff, khi tăng nhiệt độ 10°C, tốc độ phản ứng thường tăng 2-4 lần do phân tử có năng lượng cao hơn."
+            },
+            {
+                question: "Enzyme trong cơ thể người thuộc loại chất nào?",
+                answers: ["Chất ức chế", "Chất xúc tác sinh học", "Chất phản ứng", "Sản phẩm"],
+                correct: 1,
+                explanation: "Enzyme là chất xúc tác sinh học, giúp tăng tốc các phản ứng sinh hóa trong cơ thể mà không bị tiêu hao."
+            },
+            {
+                question: "Yếu tố nào KHÔNG ảnh hưởng trực tiếp đến tốc độ phản ứng?",
+                answers: ["Nhiệt độ", "Nồng độ", "Màu sắc dung dịch", "Diện tích tiếp xúc"],
+                correct: 2,
+                explanation: "Màu sắc dung dịch không ảnh hưởng đến tốc độ phản ứng. Các yếu tố ảnh hưởng chính là nhiệt độ, nồng độ, áp suất, diện tích tiếp xúc và chất xúc tác."
+            },
+            {
+                question: "Khi tăng nồng độ chất phản ứng, tốc độ phản ứng sẽ:",
+                answers: ["Tăng lên", "Giảm xuống", "Không đổi", "Dao động"],
+                correct: 0,
+                explanation: "Tăng nồng độ chất phản ứng làm tăng số lần va chạm hiệu quả giữa các phân tử, do đó tốc độ phản ứng tăng lên."
+            }
+        ];
+
+        // Achievements system
+        const achievementsList = [
+            { id: 'first_experiment', name: 'Thí nghiệm đầu tiên', icon: '🔬', condition: () => gameState.experiments >= 1 },
+            { id: 'speed_demon', name: 'Tốc độ ánh sáng', icon: '⚡', condition: () => gameState.streak >= 5 },
+            { id: 'scientist', name: 'Nhà khoa học', icon: '👨‍🔬', condition: () => gameState.score >= 100 },
+            { id: 'catalyst_master', name: 'Bậc thầy xúc tác', icon: '✨', condition: () => gameState.experiments >= 10 },
+            { id: 'knowledge_seeker', name: 'Người tìm kiếm tri thức', icon: '📚', condition: () => gameState.score >= 500 },
+            { id: 'time_master', name: 'Chủ nhân thời gian', icon: '⏰', condition: () => gameState.timeLeft > 60 && gameState.score > 200 }
+        ];
+
+        // Graph data
+        let graphData = {
+            vessel1: [],
+            vessel2: [],
+            vessel3: [],
+            time: 0
+        };
+
+        function updateDisplay() {
+            document.getElementById('score').textContent = gameState.score;
+            document.getElementById('level').textContent = gameState.level;
+            document.getElementById('timer').textContent = gameState.timeLeft;
+            document.getElementById('experiments').textContent = gameState.experiments;
+            document.getElementById('streak').textContent = gameState.streak;
+        }
+
+        function updateEnvironment() {
+            const temp = document.getElementById('temperature').value;
+            const conc = document.getElementById('concentration').value;
+            const stir = document.getElementById('stirring').value;
+
+            environment.temperature = parseInt(temp);
+            environment.concentration = parseFloat(conc) / 100;
+            environment.stirring = parseInt(stir) * 10;
+
+            document.getElementById('tempValue').textContent = temp;
+            document.getElementById('concValue').textContent = (conc / 100).toFixed(1);
+            document.getElementById('stirValue').textContent = stir * 10;
+
+            document.getElementById('concentrationBar').style.width = conc + '%';
+            document.getElementById('stirringBar').style.width = stir + '%';
+        }
+
+        function calculateReactionSpeed(hascatalyst, vesselNumber) {
+            let baseSpeed = environment.concentration * (environment.temperature / 25) * (environment.stirring / 300);
+            
+            if (hascatalyst) {
+                baseSpeed *= 3; // Catalyst effect
+            }
+            
+            if (vesselNumber === 3) {
+                baseSpeed *= 1.5; // Custom vessel bonus
+            }
+            
+            return Math.max(0.1, baseSpeed);
+        }
+
+        function startReaction() {
+            if (!gameState.gameActive) {
+                gameState.gameActive = true;
+                startTimer();
+                document.getElementById('addCatalyst').disabled = false;
+            }
+
+            gameState.experiments++;
+            updateDisplay();
+
+            // Reset all reactions
+            ['reaction1', 'reaction2', 'reaction3'].forEach(id => {
+                document.getElementById(id).style.height = '0%';
+            });
+
+            // Calculate speeds based on environment
+            const speed1 = calculateReactionSpeed(false, 1);
+            const speed2 = calculateReactionSpeed(true, 2);
+            const speed3 = calculateReactionSpeed(false, 3);
+
+            // Start reactions with different speeds
+            animateReaction('reaction1', speed1, 'speed1', 'progress1', 1);
+            animateReaction('reaction2', speed2, 'speed2', 'progress2', 2);
+            animateReaction('reaction3', speed3, 'speed3', 'progress3', 3);
+
+            // Add particles effect
+            createParticles();
+
+            // Show quiz after reaction
+            setTimeout(() => {
+                showQuiz();
+            }, 4000);
+
+            checkAchievements();
+        }
+
+        function animateReaction(reactionId, speed, speedId, progressId, vesselNum) {
+            const element = document.getElementById(reactionId);
+            const speedElement = document.getElementById(speedId);
+            const progressElement = document.getElementById(progressId);
+            
+            let progress = 0;
+            const duration = 5000 / speed; // Reaction duration based on speed
+            const interval = 50;
+            const increment = (100 / duration) * interval;
+
+            speedElement.textContent = speed.toFixed(2) + ' mol/s';
+
+            const timer = setInterval(() => {
+                progress += increment;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(timer);
+                }
+                
+                element.style.height = progress + '%';
+                progressElement.textContent = Math.round(progress) + '%';
+                
+                // Update graph data
+                graphData[`vessel${vesselNum}`].push(progress);
+                updateGraph();
+            }, interval);
+        }
+
+        function createParticles() {
+            ['particles1', 'particles2', 'particles3'].forEach((id, index) => {
+                const container = document.getElementById(id);
+                container.innerHTML = '';
+                
+                for (let i = 0; i < 5; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'absolute w-1 h-1 bg-white rounded-full bubble';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 2 + 's';
+                    container.appendChild(particle);
+                }
+            });
+        }
+
+        function updateGraph() {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw grid
+            ctx.strokeStyle = '#374151';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 10; i++) {
+                const y = (canvas.height / 10) * i;
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+
+            // Draw data lines
+            const colors = ['#ef4444', '#22c55e', '#a855f7'];
+            ['vessel1', 'vessel2', 'vessel3'].forEach((vessel, index) => {
+                const data = graphData[vessel];
+                if (data.length < 2) return;
+
+                ctx.strokeStyle = colors[index];
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                
+                data.forEach((value, i) => {
+                    const x = (canvas.width / Math.max(data.length - 1, 1)) * i;
+                    const y = canvas.height - (canvas.height / 100) * value;
+                    
+                    if (i === 0) {
+                        ctx.moveTo(x, y);
+                    } else {
+                        ctx.lineTo(x, y);
+                    }
+                });
+                
+                ctx.stroke();
+            });
+        }
+
+        function showQuiz() {
+            const quizSection = document.getElementById('quizSection');
+            quizSection.classList.remove('hidden');
+            
+            const question = questions[gameState.currentQuestion % questions.length];
+            document.getElementById('questionText').textContent = question.question;
+            document.getElementById('currentQ').textContent = (gameState.currentQuestion % questions.length) + 1;
+            document.getElementById('totalQ').textContent = questions.length;
+            
+            const answerButtons = document.getElementById('answerButtons');
+            answerButtons.innerHTML = '';
+            
+            question.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 px-6 py-4 rounded-lg transition-all transform hover:scale-105 text-left';
+                button.textContent = `${String.fromCharCode(65 + index)}. ${answer}`;
+                button.onclick = () => checkAnswer(index, question.correct, question.explanation);
+                answerButtons.appendChild(button);
+            });
+
+            // Start question timer
+            gameState.questionTimeLeft = 15;
+            const questionTimer = setInterval(() => {
+                gameState.questionTimeLeft--;
+                document.getElementById('questionTimer').textContent = gameState.questionTimeLeft;
+                document.getElementById('questionProgress').style.width = ((gameState.questionTimeLeft / 15) * 100) + '%';
+                
+                if (gameState.questionTimeLeft <= 0) {
+                    clearInterval(questionTimer);
+                    checkAnswer(-1, question.correct, question.explanation); // Auto-fail
+                }
+            }, 1000);
+        }
+
+        function checkAnswer(selected, correct, explanation) {
+            const buttons = document.querySelectorAll('#answerButtons button');
+            const explanationDiv = document.getElementById('explanation');
+            const explanationText = document.getElementById('explanationText');
+            
+            // Clear any existing timers
+            gameState.questionTimeLeft = 0;
+            
+            if (selected === correct) {
+                if (buttons[selected]) {
+                    buttons[selected].className = 'bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-4 rounded-lg text-left';
+                }
+                gameState.score += 20 + (gameState.questionTimeLeft * 2); // Bonus for quick answers
+                gameState.streak++;
+                gameState.level = Math.floor(gameState.score / 100) + 1;
+            } else {
+                if (buttons[selected]) {
+                    buttons[selected].className = 'bg-gradient-to-r from-red-600 to-pink-600 px-6 py-4 rounded-lg text-left';
+                }
+                if (buttons[correct]) {
+                    buttons[correct].className = 'bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-4 rounded-lg text-left';
+                }
+                gameState.streak = 0;
+            }
+            
+            // Show explanation
+            explanationText.textContent = explanation;
+            explanationDiv.classList.remove('hidden');
+            
+            updateDisplay();
+            gameState.currentQuestion++;
+            checkAchievements();
+            
+            setTimeout(() => {
+                document.getElementById('quizSection').classList.add('hidden');
+                explanationDiv.classList.add('hidden');
+            }, 4000);
+        }
+
+        function checkAchievements() {
+            achievementsList.forEach(achievement => {
+                if (!gameState.achievements.has(achievement.id) && achievement.condition()) {
+                    gameState.achievements.add(achievement.id);
+                    showAchievementNotification(achievement);
+                }
+            });
+            updateAchievementDisplay();
+        }
+
+        function showAchievementNotification(achievement) {
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-6 py-4 rounded-lg shadow-lg z-50 slide-in';
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <span class="text-2xl">${achievement.icon}</span>
+                    <div>
+                        <div class="font-bold">Thành tích mở khóa!</div>
+                        <div class="text-sm">${achievement.name}</div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function updateAchievementDisplay() {
+            const container = document.getElementById('achievements');
+            container.innerHTML = '';
+            
+            achievementsList.forEach(achievement => {
+                const div = document.createElement('div');
+                const unlocked = gameState.achievements.has(achievement.id);
+                div.className = `p-4 rounded-lg text-center transition-all ${unlocked ? 'bg-gradient-to-r from-yellow-500 to-orange-500' : 'bg-gray-600 bg-opacity-50'}`;
+                div.innerHTML = `
+                    <div class="text-2xl mb-2">${achievement.icon}</div>
+                    <div class="text-sm font-semibold">${achievement.name}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function startTimer() {
+            const timer = setInterval(() => {
+                gameState.timeLeft--;
+                updateDisplay();
+                if (gameState.timeLeft <= 0) {
+                    clearInterval(timer);
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function resetExperiment() {
+            // Reset all reactions
+            ['reaction1', 'reaction2', 'reaction3'].forEach(id => {
+                document.getElementById(id).style.height = '0%';
+            });
+            
+            // Reset speeds and progress
+            ['speed1', 'speed2', 'speed3'].forEach(id => {
+                document.getElementById(id).textContent = '0 mol/s';
+            });
+            
+            ['progress1', 'progress2', 'progress3'].forEach(id => {
+                document.getElementById(id).textContent = '0%';
+            });
+            
+            // Clear particles
+            ['particles1', 'particles2', 'particles3'].forEach(id => {
+                document.getElementById(id).innerHTML = '';
+            });
+            
+            // Reset graph
+            graphData = { vessel1: [], vessel2: [], vessel3: [], time: 0 };
+            updateGraph();
+        }
+
+        function saveData() {
+            const data = {
+                score: gameState.score,
+                level: gameState.level,
+                experiments: gameState.experiments,
+                achievements: Array.from(gameState.achievements),
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('chemistryGameData', JSON.stringify(data));
+            
+            // Show save notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 left-4 bg-blue-600 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            notification.textContent = '💾 Dữ liệu đã được lưu!';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('chemistryGameData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                gameState.score = data.score || 0;
+                gameState.level = data.level || 1;
+                gameState.experiments = data.experiments || 0;
+                gameState.achievements = new Set(data.achievements || []);
+                updateDisplay();
+                updateAchievementDisplay();
+            }
+        }
+
+        function endGame() {
+            gameState.gameActive = false;
+            const finalScore = gameState.score;
+            const achievementCount = gameState.achievements.size;
+            
+            alert(`🎉 Trò chơi kết thúc!\n\n📊 Kết quả:\n• Điểm số: ${finalScore}\n• Cấp độ: ${gameState.level}\n• Thí nghiệm: ${gameState.experiments}\n• Thành tích: ${achievementCount}/${achievementsList.length}\n\n🏆 Bạn đã trở thành một nhà hóa học tài ba!`);
+        }
+
+        // Event Listeners
+        document.getElementById('startReaction').onclick = startReaction;
+        document.getElementById('addCatalyst').onclick = () => {
+            gameState.score += 15;
+            updateDisplay();
+            
+            // Visual effects for adding catalyst to vessel 1
+            const vessel1 = document.getElementById('vessel1');
+            vessel1.classList.add('catalyst-glow');
+            vessel1.style.borderColor = '#facc15';
+            
+            document.getElementById('speed1').textContent = (parseFloat(document.getElementById('speed1').textContent) * 2).toFixed(2) + ' mol/s';
+            
+            setTimeout(() => {
+                vessel1.classList.remove('catalyst-glow');
+            }, 3000);
+        };
+
+        document.getElementById('resetExperiment').onclick = resetExperiment;
+        document.getElementById('saveData').onclick = saveData;
+
+        // Environment controls
+        document.getElementById('temperature').oninput = updateEnvironment;
+        document.getElementById('concentration').oninput = updateEnvironment;
+        document.getElementById('stirring').oninput = updateEnvironment;
+
+        // Initialize
+        updateDisplay();
+        updateEnvironment();
+        updateAchievementDisplay();
+        loadData();
+        
+        // Initialize graph
+        const canvas = document.getElementById('graphCanvas');
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97190cfa91a79d06',t:'MTc1NTYwMDIxNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
